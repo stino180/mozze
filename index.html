@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Logo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        .logo {
+            max-width: 300px;
+            margin-bottom: 30px;
+        }
+        .login-form {
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        .input-group input {
+            padding: 10px;
+            width: 200px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .input-group input:focus {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .enter-button {
+            padding: 10px 30px;
+            font-size: 18px;
+            background-color: black;
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border-radius: 8px;
+            display: none;
+        }
+        .enter-button:hover {
+            transform: scale(1.1);
+        }
+        .error-message {
+            color: #ff4444;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="mlogo.png" alt="Logo" class="logo">
+        <div class="login-form">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password">
+            </div>
+            <div class="error-message" id="errorMessage">Invalid username or password</div>
+        </div>
+        <a href="menu.html" id="enterLink" style="display: none;">
+            <button class="enter-button" id="enterButton">Enter</button>
+        </a>
+    </div>
+
+    <script>
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const enterLink = document.getElementById('enterLink');
+        const enterButton = document.getElementById('enterButton');
+        const errorMessage = document.getElementById('errorMessage');
+
+        function checkCredentials() {
+            if (username.value === 'test' && password.value === 'testing123') {
+                enterLink.style.display = 'inline-block';
+                enterButton.style.display = 'inline-block';
+                errorMessage.style.display = 'none';
+            } else {
+                enterLink.style.display = 'none';
+                enterButton.style.display = 'none';
+                errorMessage.style.display = 'block';
+            }
+        }
+
+        username.addEventListener('input', checkCredentials);
+        password.addEventListener('input', checkCredentials);
+    </script>
+</body>
+</html> 
