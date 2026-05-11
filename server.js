@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static('.'));
+app.use(express.static(__dirname));
 
 // Store view count in memory (in production, use a database)
 let viewCount = 0;
@@ -58,4 +58,4 @@ app.get('/menu', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
     console.log(`Current view count: ${viewCount}`);
-}); 
+});
